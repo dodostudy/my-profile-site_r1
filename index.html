@@ -13,6 +13,11 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://example.com">
 
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- TailwindCSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -32,6 +37,7 @@
             <div class="hidden md:flex space-x-8">
                 <a href="#about" class="nav-link hover:text-blue-600 transition">소개</a>
                 <a href="#experience" class="nav-link hover:text-blue-600 transition">경력</a>
+                <a href="#education" class="nav-link hover:text-blue-600 transition">학력</a>
                 <a href="#skills" class="nav-link hover:text-blue-600 transition">기술</a>
                 <a href="#projects" class="nav-link hover:text-blue-600 transition">프로젝트</a>
                 <a href="#contact" class="nav-link hover:text-blue-600 transition">연락처</a>
@@ -59,6 +65,7 @@
         <div id="mobileMenu" class="hidden md:hidden bg-gray-50 dark:bg-gray-800">
             <a href="#about" class="block px-4 py-2 nav-link">소개</a>
             <a href="#experience" class="block px-4 py-2 nav-link">경력</a>
+            <a href="#education" class="block px-4 py-2 nav-link">학력</a>
             <a href="#skills" class="block px-4 py-2 nav-link">기술</a>
             <a href="#projects" class="block px-4 py-2 nav-link">프로젝트</a>
             <a href="#contact" class="block px-4 py-2 nav-link">연락처</a>
@@ -68,16 +75,59 @@
     <!-- 메인 콘텐츠 -->
     <main>
         <!-- Hero 섹션 -->
-        <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-900">
-            <div class="container mx-auto px-4 text-center">
-                <img src="assets/images/profile.jpg" alt="김지환" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover border-4 border-blue-600 shadow-lg">
-                <h1 class="text-5xl md:text-6xl font-bold mb-4">안녕하세요, 김지환입니다</h1>
-                <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8">
-                    웹 표준과 사용자 경험을 중시하는 <span class="text-blue-600 dark:text-blue-400 font-semibold">프론트엔드 개발자</span>입니다.
+        <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1920&q=80'); background-size: cover; background-position: center;">
+            <!-- 오버레이 -->
+            <div class="absolute inset-0 bg-blue-950/70 dark:bg-gray-900/80"></div>
+            <!-- 콘텐츠 -->
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <img src="assets/images/profile.jpg" alt="김지환" loading="lazy" class="profile-image w-32 h-32 rounded-full mx-auto mb-6 object-cover border-4 border-blue-600 shadow-lg">
+                <h1 class="text-5xl md:text-6xl font-bold mb-4 text-white">안녕하세요, 김지환입니다</h1>
+                <p class="text-xl md:text-2xl text-blue-100 mb-8">
+                    웹 표준과 사용자 경험을 중시하는 <span class="text-blue-300 font-semibold">프론트엔드 개발자</span>입니다.
                 </p>
                 <div class="flex gap-4 justify-center flex-wrap">
                     <a href="#contact" class="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold">연락하기</a>
                     <a href="#projects" class="px-8 py-3 border-2 border-blue-600 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-800 transition font-semibold">포트폴리오 보기</a>
+                    <button id="downloadBtn" class="px-8 py-3 bg-gray-700 dark:bg-gray-600 text-white rounded-lg hover:bg-gray-800 dark:hover:bg-gray-700 transition font-semibold">이력서 다운로드</button>
+                </div>
+
+                <!-- SNS 링크 -->
+                <div class="flex gap-6 justify-center mt-10">
+                    <a href="https://github.com/YOUR-USERNAME" target="_blank" class="sns-link group flex flex-col items-center gap-1 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition">
+                        <svg class="w-7 h-7 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.49.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.603-3.369-1.343-3.369-1.343-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.544 2.914 1.186.092-.923.35-1.544.636-1.9-2.22-.252-4.555-1.112-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0110 4.817c.85.004 1.705.114 2.504.336 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C17.137 18.19 20 14.434 20 10.017 20 4.484 15.522 0 10 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-xs font-medium">GitHub</span>
+                    </a>
+
+                    <a href="https://youtube.com/@YOUR-CHANNEL" target="_blank" class="sns-link group flex flex-col items-center gap-1 text-gray-600 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400 transition">
+                        <svg class="w-7 h-7 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M19.615 3.654a2 2 0 00-1.414-1.414C15.88 2 10 2 10 2s-5.88 0-8.201.24A2 2 0 00.381 3.654C0 5.875 0 10 0 10s0 4.125.381 6.346a2 2 0 001.414 1.414C4.12 18 10 18 10 18s5.88 0 8.201-.24a2 2 0 001.414-1.414C20 14.125 20 10 20 10s0-4.125-.385-6.346zM8 14V6l5.333 4L8 14z"></path>
+                        </svg>
+                        <span class="text-xs font-medium">YouTube</span>
+                    </a>
+
+                    <a href="https://instagram.com/YOUR-HANDLE" target="_blank" class="sns-link group flex flex-col items-center gap-1 text-gray-600 hover:text-pink-600 dark:text-gray-400 dark:hover:text-pink-400 transition">
+                        <svg class="w-7 h-7 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 0C7.284 0 6.944.012 5.877.06c-1.064.049-1.794.218-2.427.465a4.902 4.902 0 00-1.772 1.153A4.902 4.902 0 00.595 3.45c-.247.633-.416 1.363-.465 2.427C.012 6.944 0 7.284 0 10s.012 3.057.06 4.123c.049 1.064.218 1.794.465 2.427a4.902 4.902 0 001.153 1.772 4.902 4.902 0 001.772 1.153c.633.247 1.363.416 2.427.465 1.066.048 1.406.06 4.123.06s3.057-.012 4.123-.06c1.064-.049 1.794-.218 2.427-.465a4.902 4.902 0 001.772-1.153 4.902 4.902 0 001.153-1.772c.247-.633.416-1.363.465-2.427.048-1.066.06-1.406.06-4.123s-.012-3.057-.06-4.123c-.049-1.064-.218-1.794-.465-2.427a4.902 4.902 0 00-1.153-1.772 4.902 4.902 0 00-1.772-1.153c-.633-.247-1.363-.416-2.427-.465C13.057.012 12.716 0 10 0zm0 1.802c2.67 0 2.987.01 4.042.058.976.045 1.505.207 1.858.344.467.182.8.398 1.15.748.35.35.566.683.748 1.15.137.353.3.882.344 1.858.048 1.055.058 1.372.058 4.042 0 2.67-.01 2.987-.058 4.042-.045.976-.207 1.505-.344 1.858a3.097 3.097 0 01-.748 1.15c-.35.35-.683.566-1.15.748-.353.137-.882.3-1.858.344-1.055.048-1.372.058-4.042.058-2.67 0-2.987-.01-4.042-.058-.976-.045-1.505-.207-1.858-.344a3.097 3.097 0 01-1.15-.748 3.097 3.097 0 01-.748-1.15c-.137-.353-.3-.882-.344-1.858-.048-1.055-.058-1.372-.058-4.042 0-2.67.01-2.987.058-4.042.045-.976.207-1.505.344-1.858.182-.467.398-.8.748-1.15.35-.35.683-.566 1.15-.748.353-.137.882-.3 1.858-.344 1.055-.048 1.372-.058 4.042-.058zm0 3.065a2.133 2.133 0 100 4.266 2.133 2.133 0 000-4.266zm0 3.468a1.335 1.335 0 110 2.67 1.335 1.335 0 010-2.67zm3.957-3.888a.5.5 0 100-1 .5.5 0 000 1z"></path>
+                        </svg>
+                        <span class="text-xs font-medium">Instagram</span>
+                    </a>
+
+                    <a href="https://linkedin.com/in/YOUR-PROFILE" target="_blank" class="sns-link group flex flex-col items-center gap-1 text-gray-600 hover:text-blue-700 dark:text-gray-400 dark:hover:text-blue-400 transition">
+                        <svg class="w-7 h-7 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M16.338 16.338H13.67V12.16c0-.995-.017-2.553-1.555-2.553-1.557 0-1.797 1.212-1.797 2.465v3.766h-2.669V9.309h2.56v1.31h.036c.357-.675 1.227-1.387 2.524-1.387 2.704 0 3.205 1.778 3.205 4.09v4.056zM5.337 8.855c-.86 0-1.55-.699-1.55-1.562 0-.863.69-1.563 1.55-1.563.86 0 1.55.7 1.55 1.563 0 .863-.69 1.562-1.55 1.562zm1.338 7.483H3.999V9.309h2.676v6.029zM17.988 3H2.012C.897 3 0 3.887 0 5.006v9.988C0 16.113.897 17 2.012 17h15.976C18.103 17 19 16.113 19 14.994V5.006C19 3.887 18.103 3 17.988 3z"></path>
+                        </svg>
+                        <span class="text-xs font-medium">LinkedIn</span>
+                    </a>
+
+                    <a href="mailto:your-email@example.com" class="sns-link group flex flex-col items-center gap-1 text-gray-600 hover:text-orange-600 dark:text-gray-400 dark:hover:text-orange-400 transition">
+                        <svg class="w-7 h-7 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                        </svg>
+                        <span class="text-xs font-medium">Email</span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -137,7 +187,7 @@
             <div class="container mx-auto px-4">
                 <h2 class="text-4xl font-bold mb-12 text-center">경력</h2>
                 <div class="space-y-8">
-                    <div class="bg-white dark:bg-gray-800 rounded-lg p-8 border-l-4 border-blue-600">
+                    <div class="card bg-white dark:bg-gray-800 rounded-lg p-8 border-l-4 border-blue-600">
                         <div class="flex justify-between items-start mb-2">
                             <h3 class="text-2xl font-semibold">프론트엔드 개발자</h3>
                             <span class="text-sm text-gray-500 dark:text-gray-400">2023 - 현재</span>
@@ -151,7 +201,7 @@
                         </ul>
                     </div>
 
-                    <div class="bg-white dark:bg-gray-800 rounded-lg p-8 border-l-4 border-indigo-600">
+                    <div class="card bg-white dark:bg-gray-800 rounded-lg p-8 border-l-4 border-indigo-600">
                         <div class="flex justify-between items-start mb-2">
                             <h3 class="text-2xl font-semibold">주니어 개발자</h3>
                             <span class="text-sm text-gray-500 dark:text-gray-400">2021 - 2023</span>
@@ -162,6 +212,27 @@
                             <li>• 신규 기능 개발 및 UI 개선</li>
                             <li>• HTML, CSS, JavaScript를 활용한 웹페이지 구축</li>
                             <li>• 선배 개발자와 협업하며 웹 개발 기초 학습</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education 섹션 -->
+        <section id="education" class="py-20 bg-white dark:bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold mb-12 text-center">학력</h2>
+                <div class="space-y-8">
+                    <div class="card bg-white dark:bg-gray-700 rounded-lg p-8 border-l-4 border-purple-600">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-2xl font-semibold">컴퓨터공학과</h3>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">2017 - 2021</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">OO 대학교</p>
+                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                            <li>• 학사 학위 취득 (GPA: 3.8 / 4.5)</li>
+                            <li>• 주요 이수 과목: 웹 프로그래밍, 알고리즘, 자료구조, 데이터베이스</li>
+                            <li>• 졸업 프로젝트: React 기반 팀 협업 도구 개발</li>
                         </ul>
                     </div>
                 </div>
@@ -216,8 +287,10 @@
             <div class="container mx-auto px-4">
                 <h2 class="text-4xl font-bold mb-12 text-center">프로젝트</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
-                        <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600"></div>
+                    <div class="card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80" alt="이커머스 플랫폼 스크린샷" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        </div>
                         <div class="p-6">
                             <h3 class="text-2xl font-semibold mb-2">이커머스 플랫폼</h3>
                             <p class="text-gray-600 dark:text-gray-300 mb-4">
@@ -232,8 +305,10 @@
                         </div>
                     </div>
 
-                    <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
-                        <div class="h-48 bg-gradient-to-br from-indigo-400 to-indigo-600"></div>
+                    <div class="card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80" alt="포트폴리오 웹사이트 스크린샷" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        </div>
                         <div class="p-6">
                             <h3 class="text-2xl font-semibold mb-2">포트폴리오 웹사이트</h3>
                             <p class="text-gray-600 dark:text-gray-300 mb-4">

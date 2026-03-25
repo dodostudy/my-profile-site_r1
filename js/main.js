@@ -147,17 +147,58 @@ async function handleFormSubmit(e) {
 
     // 제출 처리
     try {
-        // FormSubmit을 사용하는 경우 자동으로 제출됨
-        // 또는 EmailJS, Fetch API 등을 사용하여 처리
-        console.log('폼 제출:', { name, email, message });
+        // 버튼 상태 변경 (로딩)
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = '전송 중...';
+        submitBtn.disabled = true;
 
-        // 성공 메시지 (선택사항)
-        // alert('메시지가 전송되었습니다. 감사합니다!');
-        // form.reset();
+        // FormData 생성
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('email', email);
+        formData.append('message', message);
+
+        // FormSubmit AJAX 엔드포인트로 전송
+        const response = await fetch('https://formsubmit.co/ajax/your-email@example.com', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (response.ok && (result.success === 'true' || result.success === true)) {
+            alert('메시지가 전송되었습니다. 감사합니다!');
+            form.reset();
+        } else {
+            throw new Error(result.message || '전송 실패');
+        }
+
+        // 버튼 복구
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
     } catch (error) {
         console.error('폼 제출 오류:', error);
         alert('오류가 발생했습니다. 다시 시도해주세요.');
+
+        // 버튼 복구
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.textContent = '전송하기';
+        submitBtn.disabled = false;
     }
+}
+
+// ============================================================
+// PDF 다운로드
+// ============================================================
+
+/**
+ * 이력서를 PDF로 다운로드합니다.
+ * window.print()를 활용하며 @media print 스타일로 레이아웃이 최적화됩니다.
+ */
+function downloadResume() {
+    window.print();
 }
 
 // ============================================================
@@ -248,6 +289,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', handleFormSubmit);
+    }
+
+    // 이력서 다운로드
+    const downloadBtn = document.getElementById('downloadBtn');
+    if (downloadBtn) {
+        downloadBtn.addEventListener('click', downloadResume);
     }
 
     // 스무스 스크롤
